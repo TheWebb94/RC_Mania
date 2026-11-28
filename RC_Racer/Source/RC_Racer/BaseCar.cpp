@@ -55,24 +55,50 @@ void ABaseCar::BeginPlay()
 
 	CarMesh->SetSimulatePhysics(true);
 	
+	// set FL wheel data
 	FWheelData& FLWheelData = WheelData[EWheelType::FL];	
 	FLWheelData.SuspensionLocation = FLWheel->GetRelativeLocation() + CarMesh->GetUpVector() * SuspensionLength/2;
-	FLWheelData.WheelRadius = FLWheel->Bounds.BoxExtent.Z * 0.3f;
+	if (WheelRadiusOverride)
+	{
+		FLWheelData.WheelRadius = WheelRadiusOverride;
+	}
+	else
+	{
+		FLWheelData.WheelRadius = FLWheel->Bounds.BoxExtent.Z * 0.3f;
+	}	
 	FLWheelData.WheelMesh = FLWheel;
 	
+	// set FR wheel data
 	FWheelData& FRWheelData = WheelData[EWheelType::FR];
 	FRWheelData.SuspensionLocation = FRWheel->GetRelativeLocation() + CarMesh->GetUpVector() * SuspensionLength/2;
-	FRWheelData.WheelRadius = FRWheel->Bounds.BoxExtent.Z * 0.3f;
+	
+	if (WheelRadiusOverride)
+		FRWheelData.WheelRadius = WheelRadiusOverride;
+	else
+		FRWheelData.WheelRadius = FRWheel->Bounds.BoxExtent.Z * 0.3f;
+	
 	FRWheelData.WheelMesh = FRWheel;
 	
+	// set BL wheel data
 	FWheelData& BLWheelData = WheelData[EWheelType::BL];
 	BLWheelData.SuspensionLocation = BLWheel->GetRelativeLocation() + CarMesh->GetUpVector() * SuspensionLength/2;
-	BLWheelData.WheelRadius = BLWheel->Bounds.BoxExtent.Z * 0.3f;
+	
+	if (WheelRadiusOverride)
+		BLWheelData.WheelRadius = WheelRadiusOverride;
+	else
+		BLWheelData.WheelRadius = BLWheel->Bounds.BoxExtent.Z * 0.3f;
+	
 	BLWheelData.WheelMesh = BLWheel;
 	
+	// set BR wheel data 
 	FWheelData& BRWheelData = WheelData[EWheelType::BR];
 	BRWheelData.SuspensionLocation = BRWheel->GetRelativeLocation() + CarMesh->GetUpVector() * SuspensionLength/2;
-	BRWheelData.WheelRadius = BRWheel->Bounds.BoxExtent.Z * 0.3f;
+	
+	if (WheelRadiusOverride)
+		BRWheelData.WheelRadius = WheelRadiusOverride;
+	else
+		BRWheelData.WheelRadius = BRWheel->Bounds.BoxExtent.Z * 0.3f;
+	
 	BRWheelData.WheelMesh = BRWheel;
 	
 	WheelBase = FLWheel->GetRelativeLocation().X - BLWheel->GetRelativeLocation().X;
@@ -161,6 +187,8 @@ void ABaseCar::ApplySuspensionForce(EWheelType WheelType, float DeltaTime)
 		Params
 	);
 	
+	
+
 	if (bHit)
 	{
 		Data->bIsInContact = true;

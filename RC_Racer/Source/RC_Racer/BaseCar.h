@@ -192,6 +192,9 @@ public:
 	// Suspension
 	/////////////////////////////
 	UPROPERTY(EditAnywhere, Category="BaseCar - Suspension")
+	float WheelRadiusOverride;
+	
+	UPROPERTY(EditAnywhere, Category="BaseCar - Suspension")
 	float SuspensionLength = 40.f;
 	
 	UPROPERTY(EditAnywhere, Category="BaseCar - Suspension")
