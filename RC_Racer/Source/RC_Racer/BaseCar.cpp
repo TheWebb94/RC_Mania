@@ -376,6 +376,20 @@ void ABaseCar::GetBrakeForce(EWheelType Wheel)
 		{
 			LinearForce = LinearHandBrakeForce;
 		}
+		
+		// Static holding force when nearly stationary
+		if (bISHandbrakeOn && FMath::Abs(linearVelocity) < 5.f)
+		{
+			FVector Gravity = FVector(0.f, 0.f, GetWorld()->GetGravityZ());
+
+			float GravityAlongWheel = FVector::DotProduct(Gravity, wheelForward);
+
+			float HoldForce = -GravityAlongWheel * CarMesh->GetMass() / 2.f;
+
+			LinearForce += HoldForce;
+		}
+		
+		// Calculate final force to be applied
 		FVector wantedWheelBrakeForce = LinearForce * wheelForward;
 				
 		
