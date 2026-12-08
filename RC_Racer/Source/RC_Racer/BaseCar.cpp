@@ -2,6 +2,8 @@
 
 
 #include "BaseCar.h"
+
+#include "LilyPlatform.h"
 #include "DrawDebugHelpers.h"
 
 // Sets default values
@@ -198,7 +200,22 @@ void ABaseCar::ApplySuspensionForce(EWheelType WheelType, float DeltaTime)
 
 		if (HitComponent)
 		{
-			Data->PlatformVelocity = HitComponent->GetComponentVelocity();
+			AActor* HitActor = HitComponent->GetOwner();
+
+			if (HitActor)
+			{
+				// Cast to your Lily Pad Blueprint
+				ALilyPlatform* LilyPlatform = Cast<ALilyPlatform>(HitActor);
+
+				if (LilyPlatform)
+				{
+					Data->PlatformVelocity = LilyPlatform->Velocity;					
+				}
+				else
+				{
+					Data->PlatformVelocity = FVector::ZeroVector;
+				}
+			}
 		}
 
 		
