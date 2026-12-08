@@ -74,5 +74,8 @@ struct RC_RACER_API FWheelData
 	float SteerAngle;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FVector PlatformVelocity;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	ESurfaceType SurfaceType;
 };

@@ -193,7 +193,17 @@ void ABaseCar::ApplySuspensionForce(EWheelType WheelType, float DeltaTime)
 	{
 		Data->bIsInContact = true;
 		Data->SurfaceLocation = Hit.Location;
+
+		UPrimitiveComponent* HitComponent = Hit.GetComponent();
+
+		if (HitComponent)
+		{
+			Data->PlatformVelocity = HitComponent->GetComponentVelocity();
+		}
+
 		
+		
+
 		UPhysicalMaterial* PhysMat = Hit.PhysMaterial.Get();
 
 		if (PhysMat == DirtMaterial)
@@ -407,7 +417,7 @@ void ABaseCar::GetGripForce(EWheelType Wheel)
 
 	if (Data->bIsInContact)
 	{
-		FVector wheelVelocity = CarMesh->GetPhysicsLinearVelocityAtPoint(Data->SurfaceLocation);	
+		FVector wheelVelocity = CarMesh->GetPhysicsLinearVelocityAtPoint(Data->SurfaceLocation) - Data->PlatformVelocity;	
 		
 		Data->WheelForwardSpeed = FVector::DotProduct(wheelVelocity,	Data->WheelForwardVector);
 		
