@@ -494,10 +494,12 @@ void ABaseCar::ApplyWheelForces(EWheelType Wheel)
 			if (ForceMagnitude / MaxWheelForce > TyreSmokeRate)
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, true);
+				TyreScreech(Wheel, ForceMagnitude / MaxWheelForce - TyreSmokeRate );
 			}
 			else
 			{
 				UpdateTyreSmoke(Wheel,  Data->SurfaceType,false);
+				TyreScreech(Wheel, 0);
 			}		
 			
 			break;
@@ -505,6 +507,8 @@ void ABaseCar::ApplyWheelForces(EWheelType Wheel)
 		
 		case ESurfaceType::Sand:
 		{
+			TyreScreech(Wheel, 0);
+
 			if (ForceMagnitude / MaxWheelForce > DirtEffectRate)
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, true);
@@ -518,6 +522,8 @@ void ABaseCar::ApplyWheelForces(EWheelType Wheel)
 		
 		case ESurfaceType::Dirt:
 		{
+			TyreScreech(Wheel, 0);
+
 			if (ForceMagnitude / MaxWheelForce > DirtEffectRate)
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, true);
@@ -536,6 +542,8 @@ void ABaseCar::ApplyWheelForces(EWheelType Wheel)
 		
 		case ESurfaceType::Oil:
 		{
+			TyreScreech(Wheel, 0);
+
 			if (ForceMagnitude / MaxWheelForce > OilEffectRate)
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, true);
@@ -554,10 +562,14 @@ void ABaseCar::ApplyWheelForces(EWheelType Wheel)
 			if (ForceMagnitude / MaxWheelForce > TyreSmokeRate)
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, true);
+				TyreScreech(Wheel, ForceMagnitude / MaxWheelForce - TyreSmokeRate );
+
 			}
 			else
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, false);
+				TyreScreech(Wheel, 0);
+
 			}
 
 			break;
@@ -568,10 +580,14 @@ void ABaseCar::ApplyWheelForces(EWheelType Wheel)
 			if (ForceMagnitude / MaxWheelForce > TyreSmokeRate)
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, true);
+				TyreScreech(Wheel, ForceMagnitude / MaxWheelForce - TyreSmokeRate );
+
 			}
 			else
 			{
 				UpdateTyreSmoke(Wheel, Data->SurfaceType, false);
+				TyreScreech(Wheel, 0);
+
 			}
 
 			break;

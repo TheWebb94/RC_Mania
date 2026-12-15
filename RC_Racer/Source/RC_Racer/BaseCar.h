@@ -82,6 +82,9 @@ public:
 	void ResetEngine();
 	
 	
+	UFUNCTION(BlueprintImplementableEvent)
+	void TyreScreech(EWheelType Wheel, float ScreechAmount);
+	
 	UPROPERTY()
 	float ThrottleAmount;
 	
