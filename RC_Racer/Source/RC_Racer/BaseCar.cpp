@@ -343,15 +343,19 @@ void ABaseCar::GetAccelerationForce(EWheelType Wheel)
 		FVector AccelerationForce;
 		if (!bIsInReverse)
 		{
-			SpeedFactor = CurrentSpeed / MaxSpeed;
-			float EngineReductionRate = 1.f - (SpeedFactor);
+			float SpeedRate = CurrentSpeed / MaxSpeed;
+			float EngineReductionRate = 1.f - (SpeedRate);
 			AccelerationForce = Data->WheelForwardVector * (EngineReductionRate * EnginePower * ThrottleAmount);
+			
+			SpeedFactor = EngineReductionRate * EnginePower * ThrottleAmount / EnginePower;
 		}
 		else
 		{
-			SpeedFactor = -CurrentSpeed / ReverseMaxSpeed;
-			float EngineReductionRate = 1.f - (SpeedFactor);
+			float SpeedRate = -CurrentSpeed / ReverseMaxSpeed;
+			float EngineReductionRate = 1.f - (SpeedRate);
 			AccelerationForce = -Data->WheelForwardVector * (EngineReductionRate * EnginePower * ThrottleAmount);
+			SpeedFactor = EngineReductionRate * EnginePower * ThrottleAmount / EnginePower;
+
 		}
 		 	
 		if (Data->SurfaceType == ESurfaceType::GrippySurface)
