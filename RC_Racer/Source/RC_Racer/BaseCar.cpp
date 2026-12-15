@@ -343,12 +343,14 @@ void ABaseCar::GetAccelerationForce(EWheelType Wheel)
 		FVector AccelerationForce;
 		if (!bIsInReverse)
 		{
-			float EngineReductionRate = 1.f - (CurrentSpeed / MaxSpeed);
+			SpeedFactor = CurrentSpeed / MaxSpeed;
+			float EngineReductionRate = 1.f - (SpeedFactor);
 			AccelerationForce = Data->WheelForwardVector * (EngineReductionRate * EnginePower * ThrottleAmount);
 		}
 		else
 		{
-			float EngineReductionRate = 1.f - (CurrentSpeed / ReverseMaxSpeed);
+			SpeedFactor = -CurrentSpeed / ReverseMaxSpeed;
+			float EngineReductionRate = 1.f - (SpeedFactor);
 			AccelerationForce = -Data->WheelForwardVector * (EngineReductionRate * EnginePower * ThrottleAmount);
 		}
 		 	

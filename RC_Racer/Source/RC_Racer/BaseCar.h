@@ -234,6 +234,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BaseCar - Engine")
 	float MaxSpeed = 2000.f;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "BaseCar - Engine")
+	float SpeedFactor = 1.f;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BaseCar - Engine")
 	float StandardMaxSpeed = 2000.f;
 	
